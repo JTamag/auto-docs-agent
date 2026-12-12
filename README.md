@@ -1,6 +1,6 @@
 # Auto Docs Agent
 
-An agentic pipeline that generates developer and end-user documentation from GitHub Pull Request context. Built as a volunteer project with Brave Generation Academy.
+An LLM pipeline that turns merged GitHub Pull Requests into draft technical documentation, with a context gate for low-information PRs. Built as a volunteer project with Brave Generation Academy.
 
 Status: Functional MVP operational (ingestion, context gate, Gemini generation, output writer, and run logging implemented).
 
