@@ -14,7 +14,7 @@ import sys
 
 from ingest import fetch_pr, load_env_file
 from context_check import evaluate_pr_context
-from generate import generate_technical_doc
+from generate import MODEL, generate_technical_doc
 
 load_env_file()
 
@@ -81,7 +81,7 @@ def run_pipeline(repo: str, pr_number: int, output_dir: str = "docs/generated") 
         return 0
 
     print("      --> Context check PASSED.")
-    print("\n[3/3] Generating technical documentation via Gemini 3.8 Flash...")
+    print(f"\n[3/3] Generating technical documentation via {MODEL}...")
     try:
         doc_body = generate_technical_doc(pr_data)
     except Exception as e:

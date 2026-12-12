@@ -12,6 +12,8 @@ from ingest import load_env_file
 
 load_env_file()
 
+MODEL = "gemini-3.5-flash-lite"
+
 SYSTEM_INSTRUCTION = """You are an expert technical documentation writer for a software engineering team.
 Your task is to write clean, accurate, developer-facing technical documentation from the provided GitHub Pull Request context.
 
@@ -83,7 +85,7 @@ Changed Files & Diffs:
 """
 
     interaction = client.interactions.create(
-        model="gemini-3.5-flash-lite",
+        model=MODEL,
         input=user_input,
         system_instruction=SYSTEM_INSTRUCTION
     )

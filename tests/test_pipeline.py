@@ -36,6 +36,7 @@ def test_prompt_contains_pr_context_but_not_noise_diffs(monkeypatch):
     assert "[CODE_REVIEW] rev: Keep the TTL at five minutes." in prompt
     assert "+def progress(): ..." in prompt
     assert "poetry.lock (Noise/lockfile - diff ignored)" in prompt
+    assert sent["model"] == generate.MODEL == "gemini-3.5-flash-lite"
     assert sent["system_instruction"] == generate.SYSTEM_INSTRUCTION
     assert "NEVER include API keys" in sent["system_instruction"]
 
