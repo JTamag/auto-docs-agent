@@ -103,6 +103,13 @@ Outputs are saved directly to:
 * `docs/generated/pr-<number>-clarification.md`: Author clarification questions (if context check fails).
 * `docs/generated/run_log.jsonl`: Audit log of all runs.
 
+### Tests
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+The tests replace GitHub and Gemini with fakes, so they need no tokens or network access. They cover noise-file filtering, PR ingestion, the context gate, prompt building, and the pipeline's outputs and error handling. GitHub Actions runs them on every push.
+
 ## Results on Benchmark PRs
 
 The pipeline was validated against 5 benchmark PRs in the companion sandbox repository ([JTamag/auto-docs-agent-sandbox](https://github.com/JTamag/auto-docs-agent-sandbox)), providing the first objective evidence for the success criteria:
